@@ -1,4 +1,5 @@
-# FISA 0.2.0 (Tahap 1)
+# FISA 0.4.0
+Login: isi URL /exec di js/config.js.
 Buka index.html. Urutan <script> di index.html tidak boleh diubah.
 
 - js/data-modul-1-4.js
