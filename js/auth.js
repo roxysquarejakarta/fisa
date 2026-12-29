@@ -46,7 +46,7 @@ out.onclick=async()=>{out.disabled=true;const r=await api('logout');out.disabled
 function masuk(r){user=r.user;izin=r.permissions||{};out.textContent='Keluar ('+user.username+', '+(admin()?'Administrator':'Operator')+')';
  const m=[1,2,3,4,5,6,7].find(n=>boleh(n,'view'));
  if(!m){selesai('Akun ini belum diberi izin modul. Hubungi Administrator.');return}
- const nav=document.querySelector(`[data-m="${boleh(mod,'view')?mod:m}"]`);kunci(false);terapkan();kabar(user.role);if(nav)nav.click()}
+ kunci(false);terapkan();kabar(user.role);const nav=document.querySelector(`[data-m="${boleh(mod,'view')?mod:m}"]`);if(nav)nav.click()}
 form.onsubmit=async e=>{e.preventDefault();tombol.disabled=true;pesan.textContent='Memeriksa…';
  const r=await api('login',{username:form.elements.u.value,password:form.elements.p.value});tombol.disabled=false;form.elements.p.value='';
  if(!r.ok){pesan.textContent=r.message;return}

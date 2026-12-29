@@ -1,4 +1,4 @@
-# FISA 0.4.0
+# FISA 0.5.0
 Login: isi URL /exec di js/config.js.
 Buka index.html. Urutan <script> di index.html tidak boleh diubah.
 
