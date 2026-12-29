@@ -11,6 +11,8 @@ async function api(action,data){
  catch(e){return{ok:false,code:'NETWORK',message:'Server tidak bisa dihubungi. Periksa koneksi, lalu coba lagi.'}}
  finally{clearTimeout(t)}}
 
+window.fisaApi=api;
+const kabar=r=>document.dispatchEvent(new CustomEvent('fisa-sesi',{detail:r}));
 const layar=document.createElement('div');layar.id='login';
 layar.style.cssText='position:fixed;inset:0;z-index:100;background:Canvas;color:CanvasText;display:flex;align-items:center;justify-content:center;padding:20px';
 layar.innerHTML='<form style="display:grid;gap:10px;width:100%;max-width:320px"><h2 style="margin:0">Masuk FISA</h2><label>Username<input name="u" autocomplete="username" required style="width:100%"></label><label>Password<input name="p" type="password" autocomplete="current-password" required style="width:100%"></label><p role="alert" style="margin:0;color:var(--bad)"></p><button class="btn">Masuk</button></form>';
@@ -37,19 +39,19 @@ new MutationObserver(()=>{if(user)terapkan()}).observe(document.querySelector('m
 
 const out=document.createElement('button');out.className='btn';out.id='keluar';out.type='button';
 document.querySelector('header.top').appendChild(out);
-function selesai(msg){token='';user=null;izin={};try{sessionStorage.removeItem(KUNCI)}catch(e){}form.reset();pesan.textContent=msg||'';kunci(true)}
+function selesai(msg){token='';user=null;izin={};try{sessionStorage.removeItem(KUNCI)}catch(e){}kabar('');form.reset();pesan.textContent=msg||'';kunci(true)}
 out.onclick=async()=>{out.disabled=true;const r=await api('logout');out.disabled=false;
  if(!r.ok&&r.code==='NETWORK'){toast('Logout gagal: server tidak bisa dihubungi');return}selesai()};
 
 function masuk(r){user=r.user;izin=r.permissions||{};out.textContent='Keluar ('+user.username+', '+(admin()?'Administrator':'Operator')+')';
  const m=[1,2,3,4,5,6,7].find(n=>boleh(n,'view'));
  if(!m){selesai('Akun ini belum diberi izin modul. Hubungi Administrator.');return}
- const nav=document.querySelector(`[data-m="${boleh(mod,'view')?mod:m}"]`);kunci(false);terapkan();if(nav)nav.click()}
+ const nav=document.querySelector(`[data-m="${boleh(mod,'view')?mod:m}"]`);kunci(false);terapkan();kabar(user.role);if(nav)nav.click()}
 form.onsubmit=async e=>{e.preventDefault();tombol.disabled=true;pesan.textContent='Memeriksa…';
  const r=await api('login',{username:form.elements.u.value,password:form.elements.p.value});tombol.disabled=false;form.elements.p.value='';
  if(!r.ok){pesan.textContent=r.message;return}
  token=r.token;try{sessionStorage.setItem(KUNCI,token)}catch(e){}pesan.textContent='';masuk(r)};
 
 kunci(true);
-if(token){pesan.textContent='Memeriksa sesi…';api('me').then(r=>{if(r.ok){pesan.textContent='';masuk(r)}else selesai(r.message)})}
+if(token)setTimeout(()=>{pesan.textContent='Memeriksa sesi…';api('me').then(r=>{if(r.ok){pesan.textContent='';masuk(r)}else selesai(r.message)})},0);
 })();
