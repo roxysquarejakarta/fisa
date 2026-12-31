@@ -1,0 +1,123 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "cfit",
+ "type": "object",
+ "properties": {
+  "id": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "tanggal": {
+   "title": "Tanggal",
+   "type": "string",
+   "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$"
+  },
+  "pintu": {
+   "title": "Pintu",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "lantai": {
+   "title": "Lantai",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "kursi": {
+   "title": "Kursi",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "meja": {
+   "title": "Meja",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "cermin": {
+   "title": "Cermin",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "jendela": {
+   "title": "Jendela",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "ac": {
+   "title": "AC",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "peralatanfitness": {
+   "title": "Peralatan Fitness",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "areatepiluar": {
+   "title": "Area Tepi & Luar",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "ruangganti": {
+   "title": "Ruang Ganti",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "loker": {
+   "title": "Loker",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "ket": {
+   "title": "Keterangan",
+   "type": "string"
+  },
+  "petugas": {
+   "title": "Petugas",
+   "type": "string"
+  },
+  "status": {
+   "title": "Status",
+   "enum": [
+    "Bersih",
+    "Perlu Ulang",
+    ""
+   ]
+  }
+ },
+ "required": [
+  "tanggal"
+ ]
+}

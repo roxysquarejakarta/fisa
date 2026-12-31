@@ -1,0 +1,48 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "rcpt",
+ "type": "object",
+ "properties": {
+  "id": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "tanggal": {
+   "title": "Tanggal",
+   "type": "string",
+   "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$"
+  },
+  "shift": {
+   "title": "Shift",
+   "enum": [
+    "1",
+    "2",
+    ""
+   ]
+  },
+  "jam": {
+   "title": "Jam",
+   "type": "string",
+   "pattern": "^(([01]\\d|2[0-3]):[0-5]\\d)?$"
+  },
+  "uraian": {
+   "title": "Uraian Kegiatan",
+   "type": "string"
+  },
+  "petugas": {
+   "title": "Petugas",
+   "type": "string"
+  },
+  "status": {
+   "title": "Status",
+   "enum": [
+    "Draft",
+    "Archived",
+    ""
+   ]
+  }
+ },
+ "required": [
+  "tanggal"
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "cr9",
+ "type": "object",
+ "properties": {
+  "id": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "tanggal": {
+   "title": "Tanggal",
+   "type": "string",
+   "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$"
+  },
+  "ruangan": {
+   "title": "Nama Ruangan",
+   "type": "string"
+  },
+  "pintu": {
+   "title": "Pintu",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "lantai": {
+   "title": "Lantai",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "kursi": {
+   "title": "Kursi",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "meja": {
+   "title": "Meja",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "whiteboard": {
+   "title": "Whiteboard",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "lemariamply": {
+   "title": "Lemari Amply",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "dindingwallpaper": {
+   "title": "Dinding/Wallpaper",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "ac": {
+   "title": "AC",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "ket": {
+   "title": "Keterangan",
+   "type": "string"
+  },
+  "petugas": {
+   "title": "Petugas",
+   "type": "string"
+  },
+  "status": {
+   "title": "Status",
+   "enum": [
+    "Bersih",
+    "Perlu Ulang",
+    ""
+   ]
+  }
+ },
+ "required": [
+  "tanggal"
+ ]
+}

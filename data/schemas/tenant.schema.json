@@ -1,0 +1,52 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "tenant",
+ "type": "object",
+ "properties": {
+  "id": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "lantai": {
+   "title": "Lantai",
+   "enum": [
+    "LG",
+    "G",
+    "UG",
+    "1",
+    ""
+   ]
+  },
+  "blok": {
+   "title": "Blok / No.",
+   "type": "string"
+  },
+  "nama": {
+   "title": "Nama Kios",
+   "type": "string"
+  },
+  "pemilik": {
+   "title": "Penyewa",
+   "type": "string"
+  },
+  "telp": {
+   "title": "No. Telepon",
+   "type": "string"
+  },
+  "usaha": {
+   "title": "Jenis Usaha",
+   "type": "string"
+  },
+  "status": {
+   "title": "Status",
+   "enum": [
+    "Aktif",
+    "Kosong",
+    ""
+   ]
+  }
+ },
+ "required": [
+  "lantai"
+ ]
+}

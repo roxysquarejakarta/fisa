@@ -1,0 +1,66 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "pmakan",
+ "type": "object",
+ "properties": {
+  "id": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "tanggal": {
+   "title": "Tanggal",
+   "type": "string",
+   "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$"
+  },
+  "jenis": {
+   "title": "Jenis",
+   "enum": [
+    "Sarapan Pagi",
+    "Makan Siang",
+    "Makan Malam",
+    "Break Pagi",
+    "Break Sore",
+    ""
+   ]
+  },
+  "training": {
+   "title": "Training / Grup",
+   "type": "string"
+  },
+  "jumlah": {
+   "title": "Jumlah Box",
+   "anyOf": [
+    {
+     "type": "number"
+    },
+    {
+     "const": ""
+    }
+   ]
+  },
+  "pengambil": {
+   "title": "Diambil Oleh",
+   "type": "string"
+  },
+  "jam": {
+   "title": "Jam Ambil",
+   "type": "string",
+   "pattern": "^(([01]\\d|2[0-3]):[0-5]\\d)?$"
+  },
+  "petugas": {
+   "title": "Petugas",
+   "type": "string"
+  },
+  "status": {
+   "title": "Status",
+   "enum": [
+    "Belum Diambil",
+    "Sudah Diambil",
+    ""
+   ]
+  }
+ },
+ "required": [
+  "tanggal"
+ ]
+}

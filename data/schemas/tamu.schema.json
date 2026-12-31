@@ -1,0 +1,69 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "tamu",
+ "type": "object",
+ "properties": {
+  "id": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "tanggal": {
+   "title": "Tanggal",
+   "type": "string",
+   "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$"
+  },
+  "nama": {
+   "title": "Nama",
+   "type": "string"
+  },
+  "hp": {
+   "title": "No. HP",
+   "type": "string"
+  },
+  "pt": {
+   "title": "Perusahaan",
+   "type": "string"
+  },
+  "perlu": {
+   "title": "Keperluan",
+   "type": "string"
+  },
+  "masuk": {
+   "title": "Masuk",
+   "type": "string",
+   "pattern": "^(([01]\\d|2[0-3]):[0-5]\\d)?$"
+  },
+  "keluar": {
+   "title": "Keluar",
+   "type": "string",
+   "pattern": "^(([01]\\d|2[0-3]):[0-5]\\d)?$"
+  },
+  "petugas": {
+   "title": "Petugas",
+   "type": "string"
+  },
+  "alamat": {
+   "title": "Alamat",
+   "type": "string"
+  },
+  "catatan": {
+   "title": "Catatan",
+   "type": "string"
+  },
+  "status": {
+   "title": "Status",
+   "enum": [
+    "Di Gedung",
+    "Selesai",
+    ""
+   ]
+  },
+  "noid": {
+   "title": "No. Identitas",
+   "type": "string"
+  }
+ },
+ "required": [
+  "tanggal"
+ ]
+}

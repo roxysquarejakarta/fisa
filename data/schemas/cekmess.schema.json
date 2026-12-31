@@ -1,0 +1,135 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "cekmess",
+ "type": "object",
+ "properties": {
+  "id": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "tanggal": {
+   "title": "Tanggal",
+   "type": "string",
+   "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$"
+  },
+  "kamar": {
+   "title": "No. Kamar",
+   "type": "string"
+  },
+  "k_lantai": {
+   "title": "Lantai",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "k_pintu": {
+   "title": "Pintu",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "k_lemarirak": {
+   "title": "Lemari/Rak",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "k_laci": {
+   "title": "Laci",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "k_bed": {
+   "title": "Bed",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "k_jendela": {
+   "title": "Jendela",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "t_lantai": {
+   "title": "Lantai",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "t_pintu": {
+   "title": "Pintu",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "t_wastafel": {
+   "title": "Wastafel",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "t_closet": {
+   "title": "Closet",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "t_shower": {
+   "title": "Shower",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "t_jetshower": {
+   "title": "Jet-Shower",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "ket": {
+   "title": "Keterangan",
+   "type": "string"
+  },
+  "petugas": {
+   "title": "Petugas",
+   "type": "string"
+  },
+  "status": {
+   "title": "Status",
+   "enum": [
+    "Bersih",
+    "Perlu Ulang",
+    ""
+   ]
+  }
+ },
+ "required": [
+  "tanggal"
+ ]
+}

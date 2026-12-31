@@ -1,0 +1,59 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "audit",
+ "type": "object",
+ "properties": {
+  "id": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "waktu": {
+   "type": "string",
+   "format": "date-time"
+  },
+  "user": {
+   "type": "string"
+  },
+  "role": {
+   "type": "string"
+  },
+  "modul": {
+   "type": "string"
+  },
+  "aksi": {
+   "enum": [
+    "login",
+    "logout",
+    "create",
+    "update",
+    "delete",
+    "backup",
+    "restore",
+    "export"
+   ]
+  },
+  "dataId": {
+   "type": [
+    "integer",
+    "string",
+    "null"
+   ]
+  },
+  "ringkasan": {
+   "type": "string"
+  },
+  "hasil": {
+   "enum": [
+    "sukses",
+    "gagal"
+   ]
+  }
+ },
+ "required": [
+  "id",
+  "waktu",
+  "user",
+  "aksi",
+  "hasil"
+ ]
+}

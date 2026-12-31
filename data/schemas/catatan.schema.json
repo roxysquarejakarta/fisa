@@ -1,0 +1,47 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "catatan",
+ "type": "object",
+ "properties": {
+  "id": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "tanggal": {
+   "title": "Tanggal",
+   "type": "string",
+   "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$"
+  },
+  "shift": {
+   "title": "Shift",
+   "enum": [
+    "1",
+    "2",
+    ""
+   ]
+  },
+  "catatan": {
+   "title": "Catatan CSO",
+   "type": "string"
+  },
+  "petugas": {
+   "title": "Petugas",
+   "type": "string"
+  },
+  "me": {
+   "title": "Catatan ME",
+   "type": "string"
+  },
+  "status": {
+   "title": "Status",
+   "enum": [
+    "Follow Up",
+    "Done",
+    ""
+   ]
+  }
+ },
+ "required": [
+  "tanggal"
+ ]
+}

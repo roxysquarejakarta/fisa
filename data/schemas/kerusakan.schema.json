@@ -1,0 +1,48 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "kerusakan",
+ "type": "object",
+ "properties": {
+  "id": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "tanggal": {
+   "title": "Tanggal",
+   "type": "string",
+   "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$"
+  },
+  "aksesoris": {
+   "title": "Nama Aksesoris",
+   "type": "string"
+  },
+  "lokasi": {
+   "title": "Lokasi",
+   "type": "string"
+  },
+  "ket": {
+   "title": "Keterangan",
+   "type": "string"
+  },
+  "petugas": {
+   "title": "Petugas",
+   "type": "string"
+  },
+  "progress": {
+   "title": "Progress",
+   "type": "string"
+  },
+  "status": {
+   "title": "Status",
+   "enum": [
+    "Open",
+    "Progress",
+    "Selesai",
+    ""
+   ]
+  }
+ },
+ "required": [
+  "tanggal"
+ ]
+}

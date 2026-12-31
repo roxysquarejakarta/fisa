@@ -1,0 +1,36 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "backup",
+ "type": "object",
+ "properties": {
+  "format": {
+   "const": "fisa-backup"
+  },
+  "schemaVersion": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "dibuatPada": {
+   "type": "string",
+   "format": "date-time"
+  },
+  "dibuatOleh": {
+   "type": "string"
+  },
+  "checksum": {
+   "type": "string",
+   "description": "SHA-256 dari data"
+  },
+  "data": {
+   "type": "object"
+  }
+ },
+ "required": [
+  "format",
+  "schemaVersion",
+  "dibuatPada",
+  "dibuatOleh",
+  "checksum",
+  "data"
+ ]
+}

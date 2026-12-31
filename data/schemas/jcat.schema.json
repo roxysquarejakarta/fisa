@@ -1,0 +1,60 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "jcat",
+ "type": "object",
+ "properties": {
+  "id": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "tanggal": {
+   "title": "Tanggal",
+   "type": "string",
+   "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$"
+  },
+  "catering": {
+   "title": "Nama Catering",
+   "type": "string"
+  },
+  "jenis": {
+   "title": "Jenis",
+   "enum": [
+    "Sarapan Pagi",
+    "Makan Siang",
+    "Makan Malam",
+    "Break Pagi",
+    "Break Sore",
+    ""
+   ]
+  },
+  "jam": {
+   "title": "Jam Antar",
+   "type": "string",
+   "pattern": "^(([01]\\d|2[0-3]):[0-5]\\d)?$"
+  },
+  "penerima": {
+   "title": "Petugas Penerima (Cafe)",
+   "type": "string"
+  },
+  "sec": {
+   "title": "Security / Receptionist",
+   "type": "string"
+  },
+  "ket": {
+   "title": "Jumlah / Keterangan",
+   "type": "string"
+  },
+  "status": {
+   "title": "Status",
+   "enum": [
+    "Terjadwal",
+    "Diterima",
+    "Terlambat",
+    ""
+   ]
+  }
+ },
+ "required": [
+  "tanggal"
+ ]
+}

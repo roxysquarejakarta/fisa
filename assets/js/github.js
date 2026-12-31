@@ -1,0 +1,70 @@
+/* Penyimpanan GitHub, login, peran, dan audit log. Akun tersimpan per komputer; token terenkripsi dengan password. */
+(()=>{
+const AK='fisa_auth',SK='fisa_sha',DK='fisa_dirty',enc=new TextEncoder(),dec=new TextDecoder();
+let me=null,sha=null,snap='',queue=Promise.resolve(),idle;
+const cfg=()=>JSON.parse(localStorage.getItem(AK)||'null');
+const b64=u=>{let s='';new Uint8Array(u).forEach(c=>s+=String.fromCharCode(c));return btoa(s)};
+const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function key(pw,salt){const k=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function seal(pw,o){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+ return{salt:b64(salt),iv:b64(iv),ct:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},await key(pw,salt),enc.encode(JSON.stringify(o))))}}
+async function unseal(pw,b){return JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(b.iv)},await key(pw,ub(b.salt)),ub(b.ct))))}
+const gh=(c,token,path,o={},accept='application/vnd.github+json')=>fetch(`https://api.github.com/repos/${c.owner}/${c.repo}${path}`,{cache:'no-store',...o,headers:{Authorization:'Bearer '+token,Accept:accept}});
+async function pull(){const c=cfg(),m=await gh(c,me.token,'/contents/data/db.json',{},'application/vnd.github.object+json');
+ if(m.status===404)return null;if(!m.ok)throw Error('GitHub '+m.status);const s=(await m.json()).sha;
+ const r=await gh(c,me.token,'/git/blobs/'+s,{},'application/vnd.github.raw+json');if(!r.ok)throw Error('GitHub '+r.status);return{sha:s,data:await r.json()}}
+function status(t){$('gs').textContent=t}
+function push(msg){localStorage.setItem(DK,'1');status('Menyimpan…');const u=me;
+ queue=queue.then(async()=>{const body={message:`${msg} oleh ${u.nama}`,content:b64(enc.encode(JSON.stringify(db))),author:{name:u.nama,email:u.username+'@fisa.local'}};if(sha)body.sha=sha;
+  const r=await gh(cfg(),u.token,'/contents/data/db.json',{method:'PUT',body:JSON.stringify(body)});
+  if(r.status===409||r.status===422){status('BENTROK');alert('Data di GitHub sudah diubah dari komputer lain. Logout lalu login lagi. Perubahan di komputer ini dicadangkan.');return}
+  if(!r.ok)throw Error('GitHub '+r.status);sha=(await r.json()).content.sha;localStorage.setItem(SK,sha);localStorage.removeItem(DK);status('Tersimpan')})
+ .catch(e=>{status('BELUM tersimpan ke GitHub');alert('Gagal menyimpan ke GitHub ('+e.message+'). Data masih ada di komputer ini.')});return queue}
+/* Ringkasan perubahan dibanding keadaan terakhir */
+function diff(){const a=JSON.parse(snap),out=[];let removed=0;
+ for(const k in db.t){if(TABS[k]&&TABS[k].d)continue;const x=new Map((a.t[k]||[]).map(r=>[r.id,JSON.stringify(r)])),ids=new Set(db.t[k].map(r=>r.id));
+  const add=db.t[k].filter(r=>!x.has(r.id)).length,upd=db.t[k].filter(r=>x.has(r.id)&&x.get(r.id)!==JSON.stringify(r)).length,del=[...x.keys()].filter(i=>!ids.has(i)).length;
+  removed+=del;if(add+upd+del)out.push(`${k}: +${add} ubah ${upd} hapus ${del}`)}
+ for(const k of ['r','lb','sa'])if(JSON.stringify(a[k])!==JSON.stringify(db[k]))out.push(k==='r'?'denah kamar':k==='lb'?'logbook':'stok awal');
+ return{text:out.join('; '),removed}}
+const log=(aksi,ringkasan)=>(db.audit=db.audit||[]).push({waktu:new Date().toISOString(),user:me.username,nama:me.nama,role:me.role,aksi,ringkasan});
+const local=window.save;
+window.save=()=>{if(!me)return local();const d=diff();if(!d.text)return local();
+ if(d.removed&&me.role!=='admin'){db=JSON.parse(snap);setTimeout(()=>{view();alert('Hanya Administrator yang boleh menghapus data.')});return false}
+ log('ubah',d.text);if(local()===false)return false;snap=JSON.stringify(db);push(d.text);return true};
+/* Layar */
+const box=document.createElement('div');box.style.cssText='position:fixed;inset:0;z-index:999;background:#111c;display:flex;align-items:center;justify-content:center;overflow:auto;padding:16px';
+const bar=document.createElement('div');bar.style.cssText='position:fixed;right:8px;bottom:8px;z-index:998;background:#222;color:#fff;border-radius:8px;padding:6px 10px;font-size:12px;display:none';
+document.body.append(bar,box);
+function ask(title,fields,ok,extra=''){box.style.display='flex';box.innerHTML=`<div style="background:#fff;color:#222;border-radius:12px;padding:20px;width:min(360px,100%);margin:auto"><h3>${title}</h3>${fields.map(([id,l,t])=>`<label style="display:block;margin-top:8px">${l}<input id="g_${id}" type="${t||'text'}" autocomplete="off" style="width:100%;box-sizing:border-box;padding:8px"></label>`).join('')}<p id="g_err" style="color:#b00"></p><button id="g_ok" style="padding:8px 16px">Lanjut</button> ${extra}</div>`;
+ $('g_ok').onclick=async()=>{const v={};fields.forEach(([id,,t])=>v[id]=t==='password'?$('g_'+id).value:$('g_'+id).value.trim());$('g_ok').disabled=true;
+  try{await ok(v)}catch(e){$('g_err').textContent=e.message;$('g_ok').disabled=false}}}
+const need=p=>{if(p.length<10)throw Error('Password minimal 10 karakter.')};
+function setup(){ask('Pengaturan komputer ini (Administrator)',[['owner','Nama akun GitHub'],['repo','Repository data'],['token','Token fine-grained','password'],['user','Username Administrator'],['nama','Nama lengkap'],['pw','Password (min. 10 karakter)','password']],async v=>{
+ need(v.pw);const c={owner:v.owner,repo:v.repo,users:{}},r=await gh(c,v.token,'');if(!r.ok)throw Error('Repository atau token ditolak ('+r.status+').');
+ if(!(await r.json()).private&&!confirm('Repository data PUBLIK: semua orang bisa membacanya. Lanjut HANYA bila isinya data contoh. Lanjutkan?'))throw Error('Dibatalkan.');
+ c.users[v.user]=await seal(v.pw,{token:v.token,role:'admin',nama:v.nama,username:v.user});localStorage.setItem(AK,JSON.stringify(c));login()})}
+function login(){ask('Login FISA',[['user','Username'],['pw','Password','password']],async v=>{
+ const u=cfg().users[v.user];try{me=await unseal(v.pw,u)}catch(e){throw Error('Username atau password salah.')}
+ try{await start()}catch(e){me=null;throw e}})}
+async function start(){const r=await pull();
+ if(r){if(localStorage.getItem(DK)){if(r.sha===localStorage.getItem(SK)){sha=r.sha;snap=JSON.stringify(db)}else{localStorage.setItem('fisa_belum_terkirim',JSON.stringify(db));localStorage.removeItem(DK);alert('Ada perubahan lokal yang belum terkirim dan data GitHub lebih baru. Perubahan lokal dicadangkan; hubungi Administrator.')}}
+  if(!localStorage.getItem(DK)){db=r.data;fixTamu();sha=r.sha;local();snap=JSON.stringify(db)}}
+ else{if(me.role!=='admin'||!confirm('Data di GitHub masih kosong. Unggah data dari browser ini?'))throw Error('Data belum disiapkan Administrator.');snap=JSON.stringify(db)}
+ box.style.display='none';bar.style.display='block';
+ bar.innerHTML=`<b></b> · <span id="gs">Tersambung</span> ${me.role==='admin'?'<button id="g_adm">Akun & Audit</button>':''} <button id="g_out">Logout</button>`;
+ bar.querySelector('b').textContent=me.nama;$('g_out').onclick=logout;if(me.role==='admin')$('g_adm').onclick=admin;
+ log('login','');recalc();view();localStorage.setItem(SK,sha||'');push('Login');touch()}
+async function logout(){await queue;location.reload()}
+function touch(){clearTimeout(idle);if(me)idle=setTimeout(logout,15*60000)}
+['click','keydown'].forEach(e=>document.addEventListener(e,touch,true));
+function admin(){ask('Tambah / reset akun petugas',[['user','Username'],['nama','Nama lengkap'],['pw','Password baru','password']],async v=>{
+ need(v.pw);if(!v.user||!v.nama)throw Error('Isi username dan nama.');if(v.user===me.username)throw Error('Gunakan username petugas, bukan akun Anda.');
+ const c=cfg();c.users[v.user]=await seal(v.pw,{token:me.token,role:'receptionist',nama:v.nama,username:v.user});localStorage.setItem(AK,JSON.stringify(c));box.style.display='none';alert('Akun petugas tersimpan di komputer ini.')},
+ '<button id="g_x">Tutup</button> <button id="g_del">Hapus akun ini</button> <button id="g_log">Unduh audit log</button>');
+ $('g_x').onclick=()=>box.style.display='none';
+ $('g_del').onclick=()=>{const c=cfg(),n=$('g_user').value.trim();if(n===me.username||!c.users[n])return $('g_err').textContent='Akun petugas tidak ditemukan.';delete c.users[n];localStorage.setItem(AK,JSON.stringify(c));$('g_err').textContent='Akun dihapus.'};
+ $('g_log').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db.audit||[],null,1)],{type:'application/json'}));a.download='audit-log.json';a.click()}}
+cfg()?login():setup();
+})();

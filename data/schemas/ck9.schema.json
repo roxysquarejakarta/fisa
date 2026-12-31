@@ -1,0 +1,211 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "ck9",
+ "type": "object",
+ "properties": {
+  "id": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "tanggal": {
+   "title": "Tanggal",
+   "type": "string",
+   "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$"
+  },
+  "l_lantai": {
+   "title": "Lantai",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "l_kacajendela": {
+   "title": "Kaca & Jendela",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "l_kursisofa": {
+   "title": "Kursi & Sofa",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "l_meja": {
+   "title": "Meja",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "l_tv": {
+   "title": "TV",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "l_tangga": {
+   "title": "Tangga",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "l_ac": {
+   "title": "AC",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "l_dispenser": {
+   "title": "Dispenser",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "l_aparhydrant": {
+   "title": "APAR & Hydrant",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "c_meja": {
+   "title": "Meja",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "c_kursi": {
+   "title": "Kursi",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "c_dispenser": {
+   "title": "Dispenser",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "c_kulkas": {
+   "title": "Kulkas",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "c_lacirak": {
+   "title": "Laci & Rak",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "c_wastafel": {
+   "title": "Wastafel",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "c_kitchensink": {
+   "title": "Kitchen Sink",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "c_ac": {
+   "title": "AC",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "c_apar": {
+   "title": "APAR",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "t_wastafel": {
+   "title": "Wastafel",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "t_cermin": {
+   "title": "Cermin",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "t_jendela": {
+   "title": "Jendela",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "t_urinoircloset": {
+   "title": "Urinoir/Closet",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "ket": {
+   "title": "Keterangan",
+   "type": "string"
+  },
+  "petugas": {
+   "title": "Petugas",
+   "type": "string"
+  },
+  "status": {
+   "title": "Status",
+   "enum": [
+    "Bersih",
+    "Perlu Ulang",
+    ""
+   ]
+  }
+ },
+ "required": [
+  "tanggal"
+ ]
+}

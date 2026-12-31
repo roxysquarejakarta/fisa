@@ -1,0 +1,22 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "note-komplain",
+ "type": "object",
+ "properties": {
+  "id": {},
+  "box": {},
+  "teks": {
+   "type": "string"
+  },
+  "tgl": {
+   "type": "string"
+  },
+  "st": {
+   "type": "string"
+  },
+  "done": {
+   "type": "boolean"
+  }
+ },
+ "required": []
+}

@@ -1,0 +1,51 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "preventive",
+ "type": "object",
+ "properties": {
+  "id": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "tanggal": {
+   "title": "Tanggal",
+   "type": "string",
+   "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$"
+  },
+  "ruang": {
+   "title": "Kamar / Ruangan",
+   "type": "string"
+  },
+  "komplain": {
+   "title": "Komplainan",
+   "type": "string"
+  },
+  "jenis": {
+   "title": "Jenis AC",
+   "type": "string"
+  },
+  "kategori": {
+   "title": "Kategori Preventive",
+   "type": "string"
+  },
+  "petugas": {
+   "title": "Petugas",
+   "type": "string"
+  },
+  "ket": {
+   "title": "Keterangan",
+   "type": "string"
+  },
+  "status": {
+   "title": "Status",
+   "enum": [
+    "Terjadwal",
+    "Selesai",
+    ""
+   ]
+  }
+ },
+ "required": [
+  "tanggal"
+ ]
+}

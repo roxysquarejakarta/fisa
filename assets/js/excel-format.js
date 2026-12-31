@@ -15,3 +15,6 @@ add('komplain',['tglterima','Tgl Diterima ME','date']);
 TABS.catatan.c.find(c=>c[0]==='catatan')[1]='Catatan CSO';
 add('catatan',['me','Catatan ME']);
 })();
+/* Bug file asli: kolom No. Identitas memakai key "id" sehingga menimpa ID baris. */
+TABS.tamu.c.find(c=>c[0]==='id')[0]='noid';
+window.fixTamu=()=>db.t.tamu.forEach((r,i,a)=>{if(r.noid===undefined){r.noid=String(r.id??'');r.id=a.length-i}});

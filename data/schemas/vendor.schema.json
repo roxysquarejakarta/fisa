@@ -1,0 +1,42 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "vendor",
+ "type": "object",
+ "properties": {
+  "id": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "nama": {
+   "title": "Nama Vendor",
+   "type": "string"
+  },
+  "kontak": {
+   "title": "Kontak (PIC)",
+   "type": "string"
+  },
+  "telp": {
+   "title": "No. Telepon",
+   "type": "string"
+  },
+  "menu": {
+   "title": "Jenis Layanan",
+   "type": "string"
+  },
+  "hari": {
+   "title": "Hari Kirim",
+   "type": "string"
+  },
+  "status": {
+   "title": "Status",
+   "enum": [
+    "Aktif",
+    "Nonaktif",
+    ""
+   ]
+  }
+ },
+ "required": [
+  "nama"
+ ]
+}

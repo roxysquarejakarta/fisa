@@ -1,0 +1,82 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "paket",
+ "type": "object",
+ "properties": {
+  "id": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "tanggal": {
+   "title": "Tgl Terima",
+   "type": "string",
+   "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$"
+  },
+  "jam": {
+   "title": "Jam",
+   "type": "string",
+   "pattern": "^(([01]\\d|2[0-3]):[0-5]\\d)?$"
+  },
+  "resi": {
+   "title": "No. Resi",
+   "type": "string"
+  },
+  "pengirim": {
+   "title": "Pengirim",
+   "type": "string"
+  },
+  "kurir": {
+   "title": "Kurir / Layanan",
+   "type": "string"
+  },
+  "isi": {
+   "title": "Deskripsi Barang",
+   "type": "string"
+  },
+  "tujuan": {
+   "title": "Tujuan",
+   "type": "string"
+  },
+  "penerima": {
+   "title": "Nama Penerima",
+   "type": "string"
+  },
+  "petugas": {
+   "title": "Petugas",
+   "type": "string"
+  },
+  "pengambil": {
+   "title": "Nama Pengambil",
+   "type": "string"
+  },
+  "tglambil": {
+   "title": "Tgl Pengambilan",
+   "type": "string",
+   "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$"
+  },
+  "jamambil": {
+   "title": "Jam Pengambilan",
+   "type": "string",
+   "pattern": "^(([01]\\d|2[0-3]):[0-5]\\d)?$"
+  },
+  "penyerah": {
+   "title": "Petugas Penyerah",
+   "type": "string"
+  },
+  "ket": {
+   "title": "Keterangan",
+   "type": "string"
+  },
+  "status": {
+   "title": "Status",
+   "enum": [
+    "Di Resepsionis",
+    "Sudah Diambil",
+    ""
+   ]
+  }
+ },
+ "required": [
+  "tanggal"
+ ]
+}

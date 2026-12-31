@@ -17,4 +17,4 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;pg=1;view();const i=$('q');i.focus();i.setSelectionRange(q.length,q.length)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
 $('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeM()});
-load();recalc();view();clock();setInterval(clock,30000);
+load();fixTamu();recalc();view();clock();setInterval(clock,30000);

@@ -1,0 +1,49 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "meta",
+ "type": "object",
+ "properties": {
+  "id": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "version": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "createdAt": {
+   "type": "string",
+   "format": "date-time"
+  },
+  "updatedAt": {
+   "type": "string",
+   "format": "date-time"
+  },
+  "createdBy": {
+   "type": "string"
+  },
+  "updatedBy": {
+   "type": "string"
+  },
+  "deletedAt": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "deletedBy": {
+   "type": [
+    "string",
+    "null"
+   ]
+  }
+ },
+ "required": [
+  "id",
+  "version",
+  "createdAt",
+  "updatedAt",
+  "createdBy",
+  "updatedBy"
+ ]
+}

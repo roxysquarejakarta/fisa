@@ -1,0 +1,32 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "user",
+ "type": "object",
+ "properties": {
+  "id": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "username": {
+   "type": "string",
+   "minLength": 3
+  },
+  "nama": {
+   "type": "string"
+  },
+  "role": {
+   "enum": [
+    "admin",
+    "receptionist"
+   ]
+  },
+  "aktif": {
+   "type": "boolean"
+  }
+ },
+ "required": [
+  "username",
+  "role",
+  "aktif"
+ ]
+}

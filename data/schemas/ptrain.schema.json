@@ -1,0 +1,69 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "ptrain",
+ "type": "object",
+ "properties": {
+  "id": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "tanggal": {
+   "title": "Tanggal",
+   "type": "string",
+   "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$"
+  },
+  "ruang": {
+   "title": "Nama Ruangan",
+   "type": "string"
+  },
+  "pt": {
+   "title": "Perusahaan",
+   "type": "string"
+  },
+  "event": {
+   "title": "Training / Event",
+   "type": "string"
+  },
+  "peserta": {
+   "title": "Peserta",
+   "anyOf": [
+    {
+     "type": "number"
+    },
+    {
+     "const": ""
+    }
+   ]
+  },
+  "pic": {
+   "title": "PIC Training",
+   "type": "string"
+  },
+  "petugas": {
+   "title": "Petugas RLS",
+   "type": "string"
+  },
+  "mulai": {
+   "title": "Mulai",
+   "type": "string",
+   "pattern": "^(([01]\\d|2[0-3]):[0-5]\\d)?$"
+  },
+  "selesai": {
+   "title": "Selesai",
+   "type": "string",
+   "pattern": "^(([01]\\d|2[0-3]):[0-5]\\d)?$"
+  },
+  "status": {
+   "title": "Status",
+   "enum": [
+    "Terjadwal",
+    "Berlangsung",
+    "Selesai",
+    ""
+   ]
+  }
+ },
+ "required": [
+  "tanggal"
+ ]
+}

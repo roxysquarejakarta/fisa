@@ -1,0 +1,25 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "kamar",
+ "type": "object",
+ "properties": {
+  "n": {
+   "type": "string"
+  },
+  "s": {
+   "enum": [
+    "Terisi",
+    "Kosong",
+    "Kotor",
+    "Rusak"
+   ]
+  },
+  "g": {
+   "type": "string"
+  }
+ },
+ "required": [
+  "n",
+  "s"
+ ]
+}

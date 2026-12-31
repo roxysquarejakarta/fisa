@@ -1,0 +1,251 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "k8",
+ "type": "object",
+ "properties": {
+  "id": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "tanggal": {
+   "title": "Tanggal",
+   "type": "string",
+   "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$"
+  },
+  "o_officemess8": {
+   "title": "Office Mess 8",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "l_lantai": {
+   "title": "Lantai",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "l_dinding": {
+   "title": "Dinding",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "l_pintu": {
+   "title": "Pintu",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "l_sofa": {
+   "title": "Sofa",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "l_meja": {
+   "title": "Meja",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "l_tvmonitor": {
+   "title": "TV/Monitor",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "l_ac": {
+   "title": "AC",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "l_apar": {
+   "title": "APAR",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "l_hydrant": {
+   "title": "HYDRANT",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "l_kora": {
+   "title": "Kor A",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "l_korb": {
+   "title": "Kor B",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "l_korc": {
+   "title": "Kor C",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "l_kord": {
+   "title": "Kor D",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "l_lounge": {
+   "title": "Lounge",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "l_perpustakaan": {
+   "title": "Perpustakaan",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "l_taman": {
+   "title": "Taman",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "l_parabola": {
+   "title": "Parabola",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "l_entranceramp": {
+   "title": "Entrance & Ramp",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "l_sampingloby8bts": {
+   "title": "Samping Loby 8/BTS",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "l_rf": {
+   "title": "RF",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "l_pantry": {
+   "title": "Pantry",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "l_areact": {
+   "title": "Area CT",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "l_ruanglinen": {
+   "title": "Ruang Linen",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "l_panel8": {
+   "title": "Panel 8",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "l_arealuarmess8": {
+   "title": "Area Luar Mess 8",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "l_exit8": {
+   "title": "EXIT 8",
+   "enum": [
+    "√",
+    "X",
+    ""
+   ]
+  },
+  "ket": {
+   "title": "Keterangan",
+   "type": "string"
+  },
+  "petugas": {
+   "title": "Petugas",
+   "type": "string"
+  },
+  "status": {
+   "title": "Status",
+   "enum": [
+    "Bersih",
+    "Perlu Ulang",
+    ""
+   ]
+  }
+ },
+ "required": [
+  "tanggal"
+ ]
+}

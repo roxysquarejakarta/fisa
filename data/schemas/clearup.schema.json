@@ -1,0 +1,50 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "clearup",
+ "type": "object",
+ "properties": {
+  "id": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "tanggal": {
+   "title": "Tanggal",
+   "type": "string",
+   "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$"
+  },
+  "area": {
+   "title": "Kamar / Ruang",
+   "type": "string"
+  },
+  "jenis": {
+   "title": "Jenis",
+   "enum": [
+    "Clearup",
+    "Makeup",
+    "Washing",
+    ""
+   ]
+  },
+  "crew": {
+   "title": "Crew",
+   "type": "string"
+  },
+  "jam": {
+   "title": "Jam",
+   "type": "string",
+   "pattern": "^(([01]\\d|2[0-3]):[0-5]\\d)?$"
+  },
+  "status": {
+   "title": "Status",
+   "enum": [
+    "Scheduled",
+    "In Progress",
+    "Completed",
+    ""
+   ]
+  }
+ },
+ "required": [
+  "tanggal"
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "logbook",
+ "type": "object",
+ "properties": {
+  "pet": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "n": {
+      "type": "string"
+     },
+     "off": {
+      "type": "boolean"
+     }
+    },
+    "required": []
+   }
+  },
+  "shift": {
+   "type": "string"
+  },
+  "status": {
+   "type": "string"
+  },
+  "items": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {},
+     "jam": {
+      "type": "string"
+     },
+     "teks": {
+      "type": "string"
+     },
+     "kat": {
+      "type": "string"
+     },
+     "pet": {
+      "type": "string"
+     },
+     "tag": {}
+    },
+    "required": []
+   }
+  }
+ },
+ "required": []
+}
