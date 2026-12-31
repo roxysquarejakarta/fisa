@@ -26,7 +26,7 @@ function diff(){const a=JSON.parse(snap),out=[];let removed=0;
  for(const k in db.t){if(TABS[k]&&TABS[k].d)continue;const x=new Map((a.t[k]||[]).map(r=>[r.id,JSON.stringify(r)])),ids=new Set(db.t[k].map(r=>r.id));
   const add=db.t[k].filter(r=>!x.has(r.id)).length,upd=db.t[k].filter(r=>x.has(r.id)&&x.get(r.id)!==JSON.stringify(r)).length,del=[...x.keys()].filter(i=>!ids.has(i)).length;
   removed+=del;if(add+upd+del)out.push(`${k}: +${add} ubah ${upd} hapus ${del}`)}
- for(const k of ['r','lb','sa'])if(JSON.stringify(a[k])!==JSON.stringify(db[k]))out.push(k==='r'?'denah kamar':k==='lb'?'logbook':'stok awal');
+ for(const k of ['r','lb','sa','handover','backups'])if(JSON.stringify(a[k])!==JSON.stringify(db[k]))out.push({r:'denah kamar',lb:'logbook',sa:'stok awal',handover:'serah terima',backups:'riwayat backup'}[k]);
  return{text:out.join('; '),removed}}
 const log=(aksi,ringkasan)=>(db.audit=db.audit||[]).push({waktu:new Date().toISOString(),user:me.username,nama:me.nama,role:me.role,aksi,ringkasan});
 const local=window.save;
@@ -59,7 +59,7 @@ async function start(){const r=await pull();
  box.classList.remove('open');bar.hidden=false;
  bar.innerHTML=`<b></b><small><i></i> · <span id="gs">Tersambung</span></small>${me.role==='admin'?'<button class="mod" id="g_adm">Akun & Audit</button>':''}<button class="mod" id="g_out">Logout</button>`;
  bar.querySelector('i').textContent=me.role==='admin'?'Administrator':'Receptionist';
- bar.querySelector('b').textContent=me.nama;$('g_out').onclick=logout;if(me.role==='admin')$('g_adm').onclick=admin;
+ bar.querySelector('b').textContent=me.nama;$('g_out').onclick=logout;if(me.role==='admin')$('g_adm').onclick=admin;if(window.FISAmenu)FISAmenu(bar);
  log('login','');recalc();view();localStorage.setItem(SK,sha||'');push('Login');touch()}
 async function logout(){await queue;location.reload()}
 function touch(){clearTimeout(idle);if(me)idle=setTimeout(logout,15*60000)}
@@ -70,5 +70,6 @@ function admin(){ask('Tambah / reset akun petugas',[['user','Username'],['nama',
  {ok:'Simpan Akun',extra:'<button type="button" class="btn" id="g_del">Hapus akun ini</button><button type="button" class="btn" id="g_log">Unduh audit log</button>'});
  $('g_del').onclick=()=>{const c=cfg(),n=$('g_user').value.trim();if(n===me.username||!c.users[n])return $('g_err').textContent='Akun petugas tidak ditemukan.';delete c.users[n];localStorage.setItem(AK,JSON.stringify(c));$('g_err').textContent='Akun dihapus.'};
  $('g_log').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db.audit||[],null,1)],{type:'application/json'}));a.download='audit-log.json';a.click()}}
+window.FISA={me:()=>me,users:()=>Object.keys(cfg().users),log};
 cfg()?login():setup();
 })();
