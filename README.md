@@ -1,15 +1,15 @@
-# FISA 0.8.0
-Login: isi URL /exec di js/config.js.
-Buka index.html. Urutan <script> di index.html tidak boleh diubah.
+# FISA – Frontdesk Interactive Smart Application
 
-- js/data-modul-1-4.js
-- js/stok-konstanta.js
-- js/stok.js
-- js/data-modul-5-7.js
-- js/penyimpanan.js
-- js/tampilan.js
-- js/logbook.js
-- js/app.js
-- css/app.css
+## Menjalankan
+Buka `index.html`, atau unggah seluruh isi folder ke repository dan aktifkan GitHub Pages (Settings → Pages).
 
-Lapisan data: objek Data di js/stok.js (tabel umum). Logbook, denah, dan Stok Awal masih menulis langsung.
+## Status
+Selesai: Tahap 1 (audit), Tahap 2 (inventaris), Tahap 3 (pemisahan file).
+Tahap 4 (sebagian): bug kritis 1–3 di `docs/AUDIT.md` diperbaiki, data asli dicadangkan sekali ke `lcfd_v6_backup`, statistik "hari ini" memakai tanggal Asia/Jakarta. **Belum untuk data operasional.**
+
+Data masih di localStorage. `data/seed/demo.json` adalah salinan data dummy (fiktif) dan belum dibaca aplikasi.
+
+Urutan `<script>` di `index.html` tidak boleh diubah.
+
+## Belum dikerjakan
+Tahap 4–11: modularisasi penuh, schema & kontrak API, storage terpusat, login & hak akses, audit log, shift handover, backup/restore, pengujian menyeluruh, deployment.
