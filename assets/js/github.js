@@ -34,25 +34,29 @@ window.save=()=>{if(!me)return local();const d=diff();if(!d.text)return local();
  if(d.removed&&me.role!=='admin'){db=JSON.parse(snap);setTimeout(()=>{view();alert('Hanya Administrator yang boleh menghapus data.')});return false}
  log('ubah',d.text);if(local()===false)return false;snap=JSON.stringify(db);push(d.text);return true};
 /* Layar */
-const box=document.createElement('div');box.style.cssText='position:fixed;inset:0;z-index:999;background:#111c;display:flex;align-items:center;justify-content:center;overflow:auto;padding:16px';
+const box=document.createElement('div');box.className='modal';
 const bar=document.createElement('div');bar.className='userbox';bar.hidden=true;
 document.querySelector('aside').append(bar);document.body.append(box);
-function ask(title,fields,ok,extra=''){box.style.display='flex';box.innerHTML=`<div style="background:#fff;color:#222;border-radius:12px;padding:20px;width:min(360px,100%);margin:auto"><h3>${title}</h3>${fields.map(([id,l,t])=>`<label style="display:block;margin-top:8px">${l}<input id="g_${id}" type="${t||'text'}" autocomplete="off" style="width:100%;box-sizing:border-box;padding:8px"></label>`).join('')}<p id="g_err" style="color:#b00"></p><button id="g_ok" style="padding:8px 16px">Lanjut</button> ${extra}</div>`;
- $('g_ok').onclick=async()=>{const v={};fields.forEach(([id,,t])=>v[id]=t==='password'?$('g_'+id).value:$('g_'+id).value.trim());$('g_ok').disabled=true;
-  try{await ok(v)}catch(e){$('g_err').textContent=e.message;$('g_ok').disabled=false}}}
+/* Modal memakai gaya FISA; layar login/pengaturan berlatar penuh agar data tidak terlihat. */
+function ask(title,fields,ok,o={}){box.classList.add('open');box.style.background=me?'':'var(--bg)';box.style.zIndex=999;
+ box.innerHTML=`<form class="box" novalidate><h2>${title}</h2>${fields.map(([id,l,t])=>`<label for="g_${id}">${l}</label><input id="g_${id}" type="${t||'text'}" autocomplete="off">`).join('')}<p id="g_err" role="alert" style="margin:10px 0 0;color:var(--red);font-size:13px"></p>${o.extra?`<div class="acts" style="justify-content:flex-start;flex-wrap:wrap">${o.extra}</div>`:''}<div class="acts">${me?'<button type="button" class="btn" id="g_x">Tutup</button>':''}<button class="btn p" id="g_ok">${o.ok||'Simpan'}</button></div></form>`;
+ if(me)$('g_x').onclick=()=>box.classList.remove('open');
+ box.querySelector('form').onsubmit=async e=>{e.preventDefault();const b=$('g_ok');if(b.disabled)return;const v={};fields.forEach(([id,,t])=>v[id]=t==='password'?$('g_'+id).value:$('g_'+id).value.trim());b.disabled=true;$('g_err').textContent='';
+  try{await ok(v)}catch(x){$('g_err').textContent=x.message;b.disabled=false}};
+ $('g_'+fields[0][0]).focus()}
 const need=p=>{if(p.length<10)throw Error('Password minimal 10 karakter.')};
 function setup(){ask('Pengaturan komputer ini (Administrator)',[['owner','Nama akun GitHub'],['repo','Repository data'],['token','Token fine-grained','password'],['user','Username Administrator'],['nama','Nama lengkap'],['pw','Password (min. 10 karakter)','password']],async v=>{
  need(v.pw);const c={owner:v.owner,repo:v.repo,users:{}},r=await gh(c,v.token,'');if(!r.ok)throw Error('Repository atau token ditolak ('+r.status+').');
  if(!(await r.json()).private&&!confirm('Repository data PUBLIK: semua orang bisa membacanya. Lanjut HANYA bila isinya data contoh. Lanjutkan?'))throw Error('Dibatalkan.');
- c.users[v.user]=await seal(v.pw,{token:v.token,role:'admin',nama:v.nama,username:v.user});localStorage.setItem(AK,JSON.stringify(c));login()})}
+ c.users[v.user]=await seal(v.pw,{token:v.token,role:'admin',nama:v.nama,username:v.user});localStorage.setItem(AK,JSON.stringify(c));login()},{ok:'Simpan & Lanjut'})}
 function login(){ask('Login FISA',[['user','Username'],['pw','Password','password']],async v=>{
  const u=cfg().users[v.user];try{me=await unseal(v.pw,u)}catch(e){throw Error('Username atau password salah.')}
- try{await start()}catch(e){me=null;throw e}})}
+ try{await start()}catch(e){me=null;throw e}},{ok:'Login'})}
 async function start(){const r=await pull();
  if(r){if(localStorage.getItem(DK)){if(r.sha===localStorage.getItem(SK)){sha=r.sha;snap=JSON.stringify(db)}else{localStorage.setItem('fisa_belum_terkirim',JSON.stringify(db));localStorage.removeItem(DK);alert('Ada perubahan lokal yang belum terkirim dan data GitHub lebih baru. Perubahan lokal dicadangkan; hubungi Administrator.')}}
   if(!localStorage.getItem(DK)){db=r.data;fixTamu();sha=r.sha;local();snap=JSON.stringify(db)}}
  else{if(me.role!=='admin'||!confirm('Data di GitHub masih kosong. Unggah data dari browser ini?'))throw Error('Data belum disiapkan Administrator.');snap=JSON.stringify(db)}
- box.style.display='none';bar.hidden=false;
+ box.classList.remove('open');bar.hidden=false;
  bar.innerHTML=`<b></b><small><i></i> · <span id="gs">Tersambung</span></small>${me.role==='admin'?'<button class="mod" id="g_adm">Akun & Audit</button>':''}<button class="mod" id="g_out">Logout</button>`;
  bar.querySelector('i').textContent=me.role==='admin'?'Administrator':'Receptionist';
  bar.querySelector('b').textContent=me.nama;$('g_out').onclick=logout;if(me.role==='admin')$('g_adm').onclick=admin;
@@ -62,9 +66,8 @@ function touch(){clearTimeout(idle);if(me)idle=setTimeout(logout,15*60000)}
 ['click','keydown'].forEach(e=>document.addEventListener(e,touch,true));
 function admin(){ask('Tambah / reset akun petugas',[['user','Username'],['nama','Nama lengkap'],['pw','Password baru','password']],async v=>{
  need(v.pw);if(!v.user||!v.nama)throw Error('Isi username dan nama.');if(v.user===me.username)throw Error('Gunakan username petugas, bukan akun Anda.');
- const c=cfg();c.users[v.user]=await seal(v.pw,{token:me.token,role:'receptionist',nama:v.nama,username:v.user});localStorage.setItem(AK,JSON.stringify(c));box.style.display='none';alert('Akun petugas tersimpan di komputer ini.')},
- '<button id="g_x">Tutup</button> <button id="g_del">Hapus akun ini</button> <button id="g_log">Unduh audit log</button>');
- $('g_x').onclick=()=>box.style.display='none';
+ const c=cfg();c.users[v.user]=await seal(v.pw,{token:me.token,role:'receptionist',nama:v.nama,username:v.user});localStorage.setItem(AK,JSON.stringify(c));box.classList.remove('open');alert('Akun petugas tersimpan di komputer ini.')},
+ {ok:'Simpan Akun',extra:'<button type="button" class="btn" id="g_del">Hapus akun ini</button><button type="button" class="btn" id="g_log">Unduh audit log</button>'});
  $('g_del').onclick=()=>{const c=cfg(),n=$('g_user').value.trim();if(n===me.username||!c.users[n])return $('g_err').textContent='Akun petugas tidak ditemukan.';delete c.users[n];localStorage.setItem(AK,JSON.stringify(c));$('g_err').textContent='Akun dihapus.'};
  $('g_log').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db.audit||[],null,1)],{type:'application/json'}));a.download='audit-log.json';a.click()}}
 cfg()?login():setup();
