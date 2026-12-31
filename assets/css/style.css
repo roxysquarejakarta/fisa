@@ -122,4 +122,9 @@ body{display:block;background:#fff;color:#000}main{padding:0}.sec,.lbh{break-ins
 @media(max-width:900px){aside{position:sticky;top:0;z-index:40;flex-wrap:wrap;align-items:center;justify-content:space-between;overflow:visible;gap:0;padding:10px 14px}
 .brand{flex:1;min-width:0;padding:0}.burger{display:grid}
 aside nav{display:none;width:100%;flex-direction:column;gap:2px;margin-top:10px;padding-top:10px;border-top:1px solid var(--bd);max-height:70vh;overflow:auto}
-aside.open nav{display:flex}.mod{width:100%;white-space:normal}.mod small{display:block}}
+aside.open nav{display:flex}aside .userbox{display:none;width:100%}aside.open .userbox{display:flex}.mod{width:100%;white-space:normal}.mod small{display:block}}
+/* Info login di menu Modul */
+.userbox{margin-top:12px;padding-top:12px;border-top:1px solid var(--bd);display:flex;flex-direction:column;gap:2px}
+.userbox[hidden]{display:none}
+.userbox b,.userbox small{display:block;padding:0 10px}
+.userbox i{font-style:normal}

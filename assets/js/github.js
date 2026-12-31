@@ -35,8 +35,8 @@ window.save=()=>{if(!me)return local();const d=diff();if(!d.text)return local();
  log('ubah',d.text);if(local()===false)return false;snap=JSON.stringify(db);push(d.text);return true};
 /* Layar */
 const box=document.createElement('div');box.style.cssText='position:fixed;inset:0;z-index:999;background:#111c;display:flex;align-items:center;justify-content:center;overflow:auto;padding:16px';
-const bar=document.createElement('div');bar.style.cssText='position:fixed;right:8px;bottom:8px;z-index:998;background:#222;color:#fff;border-radius:8px;padding:6px 10px;font-size:12px;display:none';
-document.body.append(bar,box);
+const bar=document.createElement('div');bar.className='userbox';bar.hidden=true;
+document.querySelector('aside').append(bar);document.body.append(box);
 function ask(title,fields,ok,extra=''){box.style.display='flex';box.innerHTML=`<div style="background:#fff;color:#222;border-radius:12px;padding:20px;width:min(360px,100%);margin:auto"><h3>${title}</h3>${fields.map(([id,l,t])=>`<label style="display:block;margin-top:8px">${l}<input id="g_${id}" type="${t||'text'}" autocomplete="off" style="width:100%;box-sizing:border-box;padding:8px"></label>`).join('')}<p id="g_err" style="color:#b00"></p><button id="g_ok" style="padding:8px 16px">Lanjut</button> ${extra}</div>`;
  $('g_ok').onclick=async()=>{const v={};fields.forEach(([id,,t])=>v[id]=t==='password'?$('g_'+id).value:$('g_'+id).value.trim());$('g_ok').disabled=true;
   try{await ok(v)}catch(e){$('g_err').textContent=e.message;$('g_ok').disabled=false}}}
@@ -52,8 +52,9 @@ async function start(){const r=await pull();
  if(r){if(localStorage.getItem(DK)){if(r.sha===localStorage.getItem(SK)){sha=r.sha;snap=JSON.stringify(db)}else{localStorage.setItem('fisa_belum_terkirim',JSON.stringify(db));localStorage.removeItem(DK);alert('Ada perubahan lokal yang belum terkirim dan data GitHub lebih baru. Perubahan lokal dicadangkan; hubungi Administrator.')}}
   if(!localStorage.getItem(DK)){db=r.data;fixTamu();sha=r.sha;local();snap=JSON.stringify(db)}}
  else{if(me.role!=='admin'||!confirm('Data di GitHub masih kosong. Unggah data dari browser ini?'))throw Error('Data belum disiapkan Administrator.');snap=JSON.stringify(db)}
- box.style.display='none';bar.style.display='block';
- bar.innerHTML=`<b></b> · <span id="gs">Tersambung</span> ${me.role==='admin'?'<button id="g_adm">Akun & Audit</button>':''} <button id="g_out">Logout</button>`;
+ box.style.display='none';bar.hidden=false;
+ bar.innerHTML=`<b></b><small><i></i> · <span id="gs">Tersambung</span></small>${me.role==='admin'?'<button class="mod" id="g_adm">Akun & Audit</button>':''}<button class="mod" id="g_out">Logout</button>`;
+ bar.querySelector('i').textContent=me.role==='admin'?'Administrator':'Receptionist';
  bar.querySelector('b').textContent=me.nama;$('g_out').onclick=logout;if(me.role==='admin')$('g_adm').onclick=admin;
  log('login','');recalc();view();localStorage.setItem(SK,sha||'');push('Login');touch()}
 async function logout(){await queue;location.reload()}
