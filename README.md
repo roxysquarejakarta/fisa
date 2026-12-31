@@ -11,5 +11,7 @@ Data masih di localStorage. `data/seed/demo.json` adalah salinan data dummy (fik
 
 Urutan `<script>` di `index.html` tidak boleh diubah.
 
+Tab dan kolom checklist sudah mengikuti File Kerja (`assets/js/excel-format.js`). Data Excel belum diimpor.
+
 ## Belum dikerjakan
 Tahap 4–11: modularisasi penuh, schema & kontrak API, storage terpusat, login & hak akses, audit log, shift handover, backup/restore, pengujian menyeluruh, deployment.
